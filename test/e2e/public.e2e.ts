@@ -7,6 +7,17 @@ test.describe('Home page', () => {
         await expect(page.locator('.mana-color-bar')).toBeVisible();
     });
 
+    test('hero grid loads sets and opens a card on click', async ({ page }) => {
+        await page.goto('/');
+        const chip = page.locator('[data-runway] .runway-chip').first();
+        await expect(chip).toBeVisible();
+        await chip.click();
+        const card = page.locator('.runway-cell.is-open .runway-pop-link');
+        await expect(card).toHaveAttribute('href', /^\/sets\/[A-Za-z0-9]+$/);
+        await page.locator('.runway-cell.is-open .runway-pop-close').click();
+        await expect(page.locator('.runway-cell.is-open')).toHaveCount(0);
+    });
+
     test('shows set list on home page', async ({ page }) => {
         await page.goto('/');
         await expect(page.locator('.set-grid')).toBeVisible();
